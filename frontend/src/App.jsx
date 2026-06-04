@@ -10,6 +10,7 @@ import PaymentList from "./components/PaymentList";
 import PackageList from "./components/PackageList";
 import ServicePackageList from "./components/ServicePackageList";
 import UserList from "./components/UserList";
+import Car from "./pages/Car";
 
 function App() {
   return (
@@ -27,6 +28,7 @@ function App() {
         <Route path="/packages" element={<PackageList />} />
         <Route path="/service-packages" element={<ServicePackageList />} />
         <Route path="/users" element={<UserList />} />
+        <Route path="/car" element={<Car />} />
       </Routes>
     </BrowserRouter>
   );

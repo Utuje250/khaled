@@ -9,7 +9,7 @@ export default function Home() {
         </h1>
 
         <p className="text-gray-600 text-lg mb-8">
-          Welcome to the Car Wash Management System. Manage cars,
+          Welcome to the Car Wash Management System DESIGNED BY KHALED. Manage cars,
           packages, payments, and service packages easily.
         </p>
 

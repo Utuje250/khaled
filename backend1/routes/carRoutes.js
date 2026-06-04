@@ -2,43 +2,123 @@ const express = require("express");
 const router = express.Router();
 const db = require("../db");
 
+
+// ======================
+// ADD CAR
+// ======================
 router.post("/", (req, res) => {
-  const { plakeno, cartype, carsize, drivername, phone } = req.body;
+  const {
+    plakeno,
+    cartype,
+    carsize,
+    drivername,
+    phone,
+  } = req.body;
+
+  const sql =
+    "INSERT INTO car (plakeno, cartype, carsize, drivername, phone) VALUES (?, ?, ?, ?, ?)";
+
   db.query(
-    "INSERT INTO car (plakeno, cartype, carsize, drivername, phone) VALUES (?,?,?,?,?)",
+    sql,
     [plakeno, cartype, carsize, drivername, phone],
     (err, result) => {
-      if (err) return res.status(500).json(err);
-      res.json({ message: "Car added successfully" });
+      if (err) {
+        console.log(err);
+        return res.status(500).json({
+          message: "Failed to add car",
+        });
+      }
+
+      res.json({
+        message: "Car added successfully",
+      });
     }
   );
 });
 
+
+// ======================
+// GET ALL CARS
+// ======================
 router.get("/", (req, res) => {
-  db.query("SELECT * FROM car", (err, result) => {
-    if (err) return res.status(500).json(err);
+
+  const sql = "SELECT * FROM car";
+
+  db.query(sql, (err, result) => {
+
+    if (err) {
+      console.log(err);
+
+      return res.status(500).json({
+        message: "Failed to fetch cars",
+      });
+    }
+
     res.json(result);
   });
 });
 
+
+// ======================
+// UPDATE CAR
+// ======================
 router.put("/:plakeno", (req, res) => {
+
   const { plakeno } = req.params;
-  const { cartype, carsize, drivername, phone } = req.body;
+
+  const {
+    cartype,
+    carsize,
+    drivername,
+    phone,
+  } = req.body;
+
+  const sql =
+    "UPDATE car SET cartype=?, carsize=?, drivername=?, phone=? WHERE plakeno=?";
+
   db.query(
-    "UPDATE car SET cartype=?, carsize=?, drivername=?, phone=? WHERE plakeno=?",
+    sql,
     [cartype, carsize, drivername, phone, plakeno],
     (err, result) => {
-      if (err) return res.status(500).json(err);
-      res.json({ message: "Car updated successfully" });
+
+      if (err) {
+        console.log(err);
+
+        return res.status(500).json({
+          message: "Failed to update car",
+        });
+      }
+
+      res.json({
+        message: "Car updated successfully",
+      });
     }
   );
 });
 
+
+// ======================
+// DELETE CAR
+// ======================
 router.delete("/:plakeno", (req, res) => {
+
   const { plakeno } = req.params;
-  db.query("DELETE FROM car WHERE plakeno=?", [plakeno], (err, result) => {
-    if (err) return res.status(500).json(err);
-    res.json({ message: "Car deleted successfully" });
+
+  const sql = "DELETE FROM car WHERE plakeno=?";
+
+  db.query(sql, [plakeno], (err, result) => {
+
+    if (err) {
+      console.log(err);
+
+      return res.status(500).json({
+        message: "Failed to delete car",
+      });
+    }
+
+    res.json({
+      message: "Car deleted successfully",
+    });
   });
 });
 
